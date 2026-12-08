@@ -1,0 +1,134 @@
+/* ======================================================================
+   המעטפת: הניווט, ההסברים, הפתקים ותרשימי הזרימה.
+   שלושת הפרמטרים (הסקיל design):
+   - מי הלקוח: קבוצת חברות בדויה בעולם הנדל"ן והבנייה (יזמות, תכנון וביצוע).
+     האופי ענייני ויציב, "תעשייתי": בטון, שרטוט כחול וכתום של אתר בנייה.
+   - מי משתמש: צוות משרד שאינו טכני (הנהלה, מזכירות, משפטי, כספים, מנהלי פרויקטים).
+     לכן טקסט ברור, הרבה אוויר, וצבעי מצב בולטים.
+   - איפה מוצג: דף "מדריך הצוות" ב-Origami, בתוך "ווידג'ט חיצוני", במסגרת רחבה ונמוכה.
+     Origami בחשבון הזה כהה, ולכן המצב הכהה כאן קרוב לצבעים של Origami.
+   צבעים: --accent (כתום אתר) הוא מה שהצוות עושה. --second (כחול שרטוט) הוא מה שהמערכת עושה.
+   גופנים: Rubik לכותרות (יציב וגיאומטרי), Assistant לטקסט.
+   מה לא משנים: base.css (מבנה והתנהגות) ו-kits (המסכים המצוירים של Origami).
+   ====================================================================== */
+@import '@fontsource-variable/assistant';
+@import '@fontsource-variable/rubik';
+
+:root {
+  --font-ui: 'Assistant Variable', 'Assistant', 'Heebo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-display: 'Rubik Variable', 'Rubik', var(--font-ui);
+  --display-weight: 600;
+
+  --bg: #efede7;
+  --surface: #ffffff;
+  --panel: #f6f4ef;
+  --ink: #1b2330;
+  --ink-2: #364152;
+  --muted: #5c6676;
+  --faint: #687283;
+  --line: #dedad1;
+  --line-strong: #c9c3b6;
+  --hover: #ece9e2;
+
+  --accent: #b8620f;
+  --accent-soft: #fbeedd;
+  --on-accent: #ffffff;
+  --second: #2f5d9e;
+  --second-soft: #e5edf8;
+  --second-ink: #24497d;
+
+  --side-bg: #0f1a2b;
+  --side-ink: #edf1f6;
+  --side-ink-2: #cdd6e2;
+  --side-muted: #95a3b6;
+  --side-title: #ffffff;
+  --side-accent: #f2a24c;
+  --side-ok: #7fd3a4;
+  --side-line: rgba(255, 255, 255, .09);
+  --side-hover: rgba(255, 255, 255, .06);
+  --side-on: rgba(255, 255, 255, .11);
+
+  --p-start: #b8620f;
+  --p-boards: #2f5d9e;
+  --p-auto: #1f8a7a;
+  --p-manage: #7a5a9a;
+
+  --primary-bg: #0f1a2b;
+  --primary-ink: #f6f8fb;
+  --ok: #2c8655;
+  --ok-soft: #e4f2e9;
+  --on-ok: #ffffff;
+  --warn: #9a5200;
+  --warn-soft: #fbeedb;
+  --error: #b42335;
+
+  --shade: 27 35 48;
+  --shadow-xs: 0 1px 2px rgb(27 35 48 / .07);
+  --shadow-sm: 0 1px 2px rgb(27 35 48 / .07), 0 6px 16px -8px rgb(27 35 48 / .2);
+  --shadow-md: 0 2px 4px rgb(27 35 48 / .06), 0 12px 28px -10px rgb(27 35 48 / .24);
+  --shadow-lg: 0 2px 6px rgb(27 35 48 / .07), 0 24px 56px -16px rgb(27 35 48 / .34), 0 8px 18px -10px rgb(27 35 48 / .16);
+
+  /* נייר עם רשת שרטוט עדינה */
+  --backdrop:
+    linear-gradient(rgba(47, 93, 158, .06) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(47, 93, 158, .06) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(135deg, #f3efe6 0%, #f8f7f3 50%, #e9eef5 100%);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .22  0 0 0 0 .26  .07 0 0 0 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  /* מסגרת האיור: לוח שרטוט */
+  --orn-radius: 18px;
+  --orn-bg: linear-gradient(rgba(47, 93, 158, .09) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgba(47, 93, 158, .09) 1px, transparent 1px) 0 0 / 16px 16px, #f7f9fc;
+  --orn-line: rgb(47 93 158 / .45);
+  --orn-shadow: inset 0 0 0 6px rgba(255, 255, 255, .6), inset 0 0 0 7px rgb(184 98 15 / .25), var(--shadow-sm);
+
+  --ease: cubic-bezier(.32, .72, 0, 1);
+  --spring: cubic-bezier(.34, 1.36, .64, 1);
+  color-scheme: light;
+}
+
+/* מצב כהה: קרוב לכהה של Origami (#0d0d0d, כחול-לילה #080c19), עם כתום וכחול של המותג */
+body[data-tone='dark'] {
+  --bg: #0e1117;
+  --surface: #151a22;
+  --panel: #1a2029;
+  --ink: #eef1f5;
+  --ink-2: #d3d9e2;
+  --muted: #a0a9b6;
+  --faint: #8b94a2;
+  --line: #262d38;
+  --line-strong: #364050;
+  --hover: #1d242e;
+  --accent: #f2a24c;
+  --accent-soft: #3a2a17;
+  --on-accent: #1d1206;
+  --second: #8fb2ec;
+  --second-soft: #1b2a42;
+  --second-ink: #a9c4f2;
+  --side-bg: #080c19;
+  --side-title: #f3f5f8;
+  --side-line: rgba(255, 255, 255, .07);
+  --p-start: #f2a24c;
+  --p-boards: #8fb2ec;
+  --p-auto: #5fd0bd;
+  --p-manage: #c3a6e0;
+  --primary-bg: #eef1f5;
+  --primary-ink: #0e1117;
+  --ok: #6fd39b;
+  --ok-soft: #173327;
+  --on-ok: #0f2a1d;
+  --warn: #f2b264;
+  --warn-soft: #3a2c1c;
+  --shade: 0 0 0;
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / .35);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .35), 0 6px 16px -8px rgb(0 0 0 / .7);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / .35), 0 12px 28px -10px rgb(0 0 0 / .75);
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / .4), 0 24px 56px -16px rgb(0 0 0 / .85), 0 8px 18px -10px rgb(0 0 0 / .45);
+  --backdrop:
+    linear-gradient(rgba(143, 178, 236, .05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(143, 178, 236, .05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(135deg, #121a2a 0%, #111620 50%, #171a22 100%);
+  --orn-bg: linear-gradient(rgba(143, 178, 236, .08) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, rgba(143, 178, 236, .08) 1px, transparent 1px) 0 0 / 16px 16px, #131b2b;
+  --orn-line: rgb(143 178 236 / .4);
+  --orn-shadow: inset 0 0 0 6px rgba(255, 255, 255, .02), var(--shadow-sm);
+  color-scheme: dark;
+}

@@ -1,0 +1,190 @@
+/* ======================================================================
+   ערכת Origami: המסכים המצוירים נראים בדיוק כמו Origami.
+   דף ישות (טבלה), כרטיס רשומה עם לשוניות וקבוצות שדות, טבלה בתוך כרטיס,
+   פעמון ודשבורד.
+   הערכים נלקחו מהממשק החי של Origami במצב כהה (DevTools, 08/12/2026), ולא מהזיכרון:
+   - גופן: Plus Jakarta Sans, ולעברית Open Sans Hebrew.
+   - כותרת עליונה #080c19 (גובה 60), קטגוריה פעילה #2e3958.
+   - פס דפים כחול #2c51ab (גובה 48), דף פעיל #3454d2.
+   - רקע הדף #0d0d0d, פאנל הטבלה #181b1c עם פינות 5.
+   - קו בין שורות #4a5356. כותרת עמודה #d7d7d7 (14/600), תא #c3c3c3 (14/500).
+   - סטטוס: גלולה עם פינות 24, ריפוד 3x6 וטקסט לבן.
+   - כפתור: #2a2a2a, טקסט #e5e0d8, פינות 40.
+   - כרטיס: לשונית פעילה עם קו #00ffd9, קבוצת שדות #212324 עם מסגרת #404040 ופינות 10,
+     שדה rgba(81,90,93,.32) עם מסגרת rgba(179,164,143,.4) ופינות 10,
+     כפתור קישור #70709f, כוכבית חובה צהובה.
+   - טבלה בכרטיס: שורת כותרת #292e32, סינון בעיגול טורקיז.
+   Origami במצב בהיר עוד לא נמדד. ברירת המחדל בחשבון היא מצב כהה, ולכן המסכים כהים בכל ערכה.
+   ====================================================================== */
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/open-sans/hebrew-400.css';
+@import '@fontsource/open-sans/hebrew-500.css';
+@import '@fontsource/open-sans/hebrew-600.css';
+@import '@fontsource/open-sans/hebrew-700.css';
+
+:root {
+  --font-og: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Open Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --og-page: #0d0d0d;
+  --og-header: #080c19;
+  --og-cat-on: #2e3958;
+  --og-subnav: #2c51ab;
+  --og-sub-on: #3454d2;
+  --og-panel: #181b1c;
+  --og-panel-2: #212324;
+  --og-card-bg: #1a1919;
+  --og-line: #4a5356;
+  --og-line-2: #404040;
+  --og-th: #d7d7d7;
+  --og-td: #c3c3c3;
+  --og-ink: #ffffff;
+  --og-muted: #9f9b9b;
+  --og-btn: #2a2a2a;
+  --og-btn-ink: #e5e0d8;
+  --og-teal: #00ffd9;
+  --og-filter: #20a88f;
+  --og-field: rgba(81, 90, 93, .32);
+  --og-field-line: rgba(179, 164, 143, .4);
+  --og-link: #70709f;
+  --og-req: #f2cf3a;
+  --og-mini-head: #292e32;
+  --og-avatar: #ffae00;
+  --og-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+
+/* ---------- דף ישות ---------- */
+.og { position: absolute; font-family: var(--font-og); background: var(--og-page); color: var(--og-ink); border-radius: 8px; overflow: hidden; box-shadow: var(--og-shadow); border: 1px solid #22262a; display: flex; flex-direction: column; font-size: 13px; }
+.og-top { height: 40px; flex: none; background: var(--og-header); display: flex; align-items: center; gap: 4px; padding: 0 10px; }
+.og-logo { width: 22px; height: 22px; border-radius: 6px; background: conic-gradient(from 200deg, #ff4d6d, #ffb703, #3ddc97, #3a86ff, #8338ec, #ff4d6d); flex: none; margin-inline-end: 6px; box-shadow: inset 0 0 0 5px var(--og-header); }
+.og-cat { color: #d7d7d7; font-size: 11.5px; font-weight: 600; padding: 0 9px; height: 100%; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.og-cat.on { background: var(--og-cat-on); color: var(--og-btn-ink); }
+.og-top .og-user { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; color: #fff; font-size: 11px; }
+.og-top .og-user i { width: 22px; height: 22px; border-radius: 50%; background: #18a558; display: grid; place-items: center; font-style: normal; font-size: 9.5px; font-weight: 700; }
+.og-sub { height: 32px; flex: none; background: var(--og-subnav); display: flex; align-items: stretch; padding: 0 8px; overflow: hidden; }
+.og-sub span { display: flex; align-items: center; padding: 0 10px; font-size: 11.5px; font-weight: 600; color: #fff; white-space: nowrap; }
+.og-sub span.on { background: var(--og-sub-on); color: var(--og-btn-ink); }
+.og-sub span.guide { gap: 4px; }
+.og-main { flex: 1; min-height: 0; padding: 10px; display: flex; }
+.og-panel { flex: 1; min-width: 0; background: var(--og-panel); border-radius: 5px; display: flex; flex-direction: column; overflow: hidden; }
+.og-titlebar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--og-line-2); }
+.og-titlebar b { font-size: 17px; font-weight: 700; color: #fff; }
+.og-titlebar .og-icons { margin-inline-start: auto; display: flex; gap: 12px; color: #d7d7d7; }
+.og-toolbar { display: flex; align-items: center; gap: 8px; padding: 9px 14px; }
+.og-pager { color: #d7d7d7; font-size: 11.5px; display: flex; align-items: center; gap: 6px; }
+.og-pager i { width: 24px; height: 24px; border-radius: 50%; background: #2a2d2e; display: grid; place-items: center; font-style: normal; color: #9aa0a2; }
+.og-tools { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
+.og-filter { width: 28px; height: 28px; border-radius: 50%; background: var(--og-filter); color: #fff; display: grid; place-items: center; flex: none; }
+.og-new { background: var(--og-btn); color: var(--og-btn-ink); border-radius: 40px; padding: 6px 14px; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: inset 0 0 0 1px #3b3b3b; }
+.og-table { flex: 1; min-height: 0; overflow: hidden; padding: 0 10px 8px; }
+.og-row { display: grid; grid-template-columns: 22px 22px var(--grid); align-items: center; border-top: 1px solid var(--og-line); min-height: 34px; position: relative; }
+.og-row.og-head { border-top: 0; min-height: 30px; }
+.og-row:first-child, .og-head + .og-row { border-top-color: transparent; }
+.og-head .og-c { color: var(--og-th); font-weight: 600; font-size: 11.5px; }
+.og-c { color: var(--og-td); font-weight: 500; font-size: 12px; padding: 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; min-width: 0; }
+.og-c.col-off { display: none; }
+.og-c > .tx, .og-c > .date, .og-c > .num { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.og-c.first { color: #fff; }
+.og-box { width: 12px; height: 12px; border-radius: 3px; background: #3a3f42; margin: auto; }
+.og-pen { color: #c9c9c9; display: grid; place-items: center; }
+.og-chip { --c: #c4cde4; display: inline-flex; align-items: center; justify-content: center; background: var(--c); color: #fff; border-radius: 24px; padding: 2px 9px; font-size: 11px; font-weight: 500; min-width: 54px; line-height: 1.5; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.og-people { display: inline-flex; align-items: center; gap: 4px; color: #fff; min-width: 0; }
+.og-people i { width: 15px; height: 15px; border-radius: 50%; background: var(--og-avatar); color: #2a2a2a; font-style: normal; font-size: 7.5px; font-weight: 700; display: grid; place-items: center; flex: none; }
+.og-people span { overflow: hidden; text-overflow: ellipsis; }
+.og-tick { color: #c3c3c3; display: grid; }
+.og-alert { color: #ff6b81; display: inline-flex; gap: 4px; align-items: center; }
+.og-link { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 2px; overflow: hidden; text-overflow: ellipsis; }
+.og-c.flash, .og-field.flash, .og-field > div.flash { animation: ogflash .9s var(--ease); }
+.og-c.editing { box-shadow: inset 0 0 0 1px var(--og-teal); border-radius: 4px; }
+.og-c.editing::after { content: ''; display: inline-block; width: 1px; height: 12px; background: var(--og-teal); margin-inline-start: 1px; animation: blink .9s step-end infinite; }
+.og-row.born { animation: born .55s var(--spring); }
+.og-row.leaving { opacity: 0; transform: translateX(-30px); transition: all .35s var(--ease); }
+.og-table.more { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 26px); mask-image: linear-gradient(to top, transparent 0, #000 26px); }
+
+/* ---------- כרטיס רשומה (חלון) ---------- */
+.ogc { position: absolute; font-family: var(--font-og); background: var(--og-page); color: var(--og-ink); border-radius: 8px; overflow: hidden; box-shadow: var(--og-shadow); border: 1px solid #22262a; display: flex; flex-direction: column; font-size: 12.5px; }
+.ogc-bar { height: 34px; flex: none; display: flex; align-items: center; padding: 0 12px; background: #161a1b; border-bottom: 1px solid #262b2d; }
+.ogc-bar b { font-size: 11.5px; font-weight: 600; color: #d7d7d7; }
+.ogc-bar .ogc-icons { margin-inline-start: auto; display: flex; gap: 11px; color: #d7d7d7; }
+.ogc-sub { height: 40px; flex: none; display: flex; align-items: center; padding: 0 12px; background: #161a1b; gap: 10px; }
+.ogc-sub .og-pager { margin-inline-end: auto; }
+.ogc-save { background: var(--og-btn); color: var(--og-btn-ink); border-radius: 40px; padding: 5px 14px; font-size: 11.5px; font-weight: 700; box-shadow: inset 0 0 0 1px #3b3b3b; }
+.ogc-body { flex: 1; min-height: 0; margin: 8px 10px 10px; background: var(--og-card-bg); border-radius: 6px; padding: 0 10px 10px; display: flex; flex-direction: column; overflow: hidden; }
+.ogc-tabs { display: flex; gap: 2px; flex: none; padding-top: 6px; }
+.ogc-tab { padding: 7px 11px 8px; font-size: 12.5px; font-weight: 700; color: var(--og-muted); white-space: nowrap; border-bottom: 2px solid transparent; }
+.ogc-tab.on { color: var(--og-th); background: var(--og-panel-2); border-bottom-color: var(--og-teal); }
+.ogc-panes { flex: 1; min-height: 0; position: relative; }
+.ogc-pane { position: absolute; inset: 0; display: none; flex-direction: column; gap: 8px; overflow: hidden; padding-top: 6px; }
+.ogc-pane.on { display: flex; }
+.ogc-group { background: var(--og-panel-2); border: 1px solid var(--og-line-2); border-radius: 10px; flex: none; overflow: hidden; }
+.ogc-ghead { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--og-line-2); }
+.ogc-ghead b { font-size: 14px; font-weight: 700; color: #fff; }
+.ogc-ghead .ogc-caret { margin-inline-start: auto; color: #d7d7d7; font-size: 10px; }
+.ogc-ghead .og-tools { gap: 6px; }
+.ogc-fields { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px 10px; padding: 9px 12px 11px; }
+.og-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.og-field > span { font-size: 11px; font-weight: 600; color: #fff; display: flex; gap: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.og-field > span em { color: var(--og-req); font-style: normal; }
+.og-field > div { background: var(--og-field); border: 1px solid var(--og-field-line); border-radius: 8px; min-height: 30px; display: flex; align-items: center; padding: 0 9px; gap: 6px; color: #fff; font-size: 11.5px; font-weight: 500; overflow: hidden; white-space: nowrap; }
+.og-field > div .v { overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+.og-field.link > div { padding-inline-end: 0; }
+.og-field.link > div .og-go { margin-inline-start: auto; align-self: stretch; width: 30px; display: grid; place-items: center; background: var(--og-link); color: #fff; flex: none; }
+.og-field.link > div .v { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(255, 255, 255, .4); }
+.og-field.lock > div .og-lk, .og-field.date > div .og-lk { color: #aeb4b6; margin-inline-end: auto; display: grid; }
+.og-field.auto > div { background: rgba(0, 255, 217, .06); border-style: dashed; }
+.og-field.long > div { white-space: normal; line-height: 1.4; padding-block: 6px; align-items: flex-start; }
+.og-field > div .og-chip { min-width: 0; }
+.og-sub-rows { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px 10px; }
+.og-sub-row { display: grid; grid-template-columns: 22px 1fr 110px 90px; gap: 8px; align-items: center; font-size: 11.5px; color: #fff; background: var(--og-field); border: 1px solid var(--og-field-line); border-radius: 8px; padding: 5px 8px; }
+.og-sub-row .og-box { margin: 0; }
+.og-sub-row.done .og-box { background: var(--og-filter); }
+.og-sub-row.done b { text-decoration: line-through; color: #aeb4b6; font-weight: 500; }
+.og-sub-row b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* טבלה בתוך כרטיס */
+.ogm { padding: 0 10px 8px; }
+.ogm .og-row { grid-template-columns: 22px var(--grid); min-height: 30px; }
+.ogm .og-row.og-head { background: var(--og-mini-head); min-height: 24px; border-radius: 4px; }
+.ogm .og-c { font-size: 11.5px; }
+.ogm .og-head .og-c { font-size: 11px; }
+.ogm-empty { color: var(--og-muted); font-size: 11.5px; padding: 8px 4px; }
+
+/* KPI בכרטיס (סיכום) */
+.og-kpi > div { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px; }
+
+/* ---------- פעמון ההתראות ---------- */
+.bell { position: absolute; z-index: 20; font-family: var(--font-og); }
+.bell-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #2c3236; background: var(--og-header); color: #d7d7d7; display: grid; place-items: center; position: relative; box-shadow: var(--og-shadow); }
+.bell-btn em { position: absolute; top: -4px; inset-inline-end: -4px; min-width: 18px; height: 18px; border-radius: 9px; background: #ee4261; color: #fff; font-size: 10.5px; font-style: normal; display: none; place-items: center; padding: 0 4px; }
+.bell.has .bell-btn em { display: grid; }
+.bell.ring .bell-btn { animation: ring .6s ease; color: var(--og-teal); }
+.bell-panel { position: absolute; top: 44px; inset-inline-end: 0; width: 290px; background: var(--og-panel); color: #fff; border: 1px solid var(--og-line-2); border-radius: 10px; box-shadow: var(--og-shadow); opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top; transition: all .3s var(--ease); pointer-events: none; }
+.bell.open .bell-panel { opacity: 1; transform: none; }
+.bell-head { padding: 10px 12px; font-weight: 700; border-bottom: 1px solid var(--og-line-2); font-size: 13px; }
+.bell-list { max-height: 260px; overflow: hidden; }
+.bell-item { display: flex; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--og-line-2); font-size: 12px; animation: born .5s var(--spring); }
+.bell-item i { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 255, 217, .14); color: var(--og-teal); }
+.bell-item b { display: block; font-size: 12px; }
+.bell-item span { display: block; color: #d7d7d7; line-height: 1.4; }
+.bell-item em { font-style: normal; color: var(--og-muted); font-size: 10.5px; }
+
+/* ---------- דשבורד (KPI) ---------- */
+.dash { position: absolute; font-family: var(--font-og); background: var(--og-panel); color: #fff; border-radius: 8px; box-shadow: var(--og-shadow); border: 1px solid var(--og-line-2); padding: 12px 14px; }
+.dash-head { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.dash-head svg { color: #d7d7d7; }
+.dash-head span { font-size: 11px; color: var(--og-muted); margin-inline-start: auto; font-weight: 500; }
+.dash-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tile { background: var(--og-panel-2); border: 1px solid var(--og-line-2); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; position: relative; overflow: hidden; }
+.tile::before { content: ''; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 4px; background: var(--og-teal); opacity: .8; }
+.tile span { font-size: 11px; color: #d7d7d7; }
+.tile b { font-size: 22px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tile em { font-style: normal; font-size: 10.5px; color: var(--og-muted); }
+.tile.flash { animation: ogflash .9s var(--ease); }
+.widget { grid-column: span 2; background: var(--og-panel-2); border: 1px solid var(--og-line-2); border-radius: 10px; padding: 10px 12px; }
+.w-title { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.bars-list { display: flex; flex-direction: column; gap: 6px; }
+.bar { display: grid; grid-template-columns: 110px 1fr 28px; gap: 8px; align-items: center; font-size: 11px; }
+.bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar div { height: 10px; background: #2c3236; border-radius: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: var(--v); background: var(--c); border-radius: 6px; animation: grow .9s var(--ease) both; transform-origin: right; }
+.bar b { text-align: left; font-variant-numeric: tabular-nums; }
+
+@keyframes ogflash { 0% { box-shadow: inset 0 0 0 2px var(--og-teal); background-color: rgba(0, 255, 217, .1); } 100% { box-shadow: inset 0 0 0 0 transparent; } }
