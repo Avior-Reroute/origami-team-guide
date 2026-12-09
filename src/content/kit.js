@@ -27,12 +27,13 @@ export function card(stage, opts, pos = FULL) {
   return c;
 }
 
-// כרטיס הפרויקט רמב"ם 12, עם 7 הלשוניות כמו בארגז החול.
+// כרטיס הפרויקט רמב"ם 12, עם 7 הלשוניות, הקבוצות והשדות כמו בארגז החול (נבדק 09/12/2026).
 // stages / tasks: אילו שורות להציג בלשונית "תכנון" (ברירת מחדל: חלק מהשלבים, כדי שלא ייחתך)
+// מזהי הקבוצות נשמרו כדי שהפרקים ימשיכו לעבוד: למשל group('תיקים משפטיים') מוצא את "תיקים משפטיים של הפרויקט".
 export function projectCard(stage, { active = 'details', planStages = ['s1', 's2', 's3', 's4', 's5', 's6'], planTasks = ['t1', 't2', 't3'], pos = FULL } = {}) {
   const pr = D.PROJECTS.rambam;
   const openTasks = Object.keys(D.TASKS).filter((k) => D.TASKS[k].status !== 'מאושר');
-  const tbl = (title, columns, keys, make, newLabel) => ({ id: title, title, table: { columns, rows: keys.map((k) => make(k)), newLabel } });
+  const tbl = (title, columns, keys, make, newLabel, id = title) => ({ id, title, table: { columns, rows: keys.map((k) => make(k)), newLabel } });
   return card(stage, {
     entity: 'פרויקטים', mode: 'ערוך', pager: '1 - 2', active,
     tabs: [
@@ -45,7 +46,13 @@ export function projectCard(stage, { active = 'details', planStages = ['s1', 's2
           { id: 'type', label: 'סוג פרויקט', value: pr.type, req: true, w: 7 },
           { id: 'companies', label: 'חברות מעורבות', value: pr.companies, req: true, w: 12 },
         ] },
-        { id: 'place', title: 'מיקום', fields: [
+        { id: 'dates', title: 'תאריכים ותיקייה', fields: [
+          { id: 'opened', label: 'תאריך פתיחה', value: pr.opened, type: 'date', w: 3 },
+          { id: 'due', label: 'סיום מתוכנן', value: pr.due, type: 'date', w: 3 },
+          { id: 'actualEnd', label: 'סיום בפועל', value: pr.actualEnd, type: 'date', w: 3 },
+          { id: 'folder', label: 'קישור לתיקייה', value: pr.folder, w: 3 },
+        ] },
+        { id: 'place', title: 'מיקום ורשות', fields: [
           { id: 'city', label: 'עיר', value: pr.city, w: 2 },
           { id: 'address', label: 'כתובת ומספרי בית', value: pr.address, w: 3 },
           { id: 'authority', label: 'עירייה / רשות', value: pr.authority, type: 'link', w: 3 },
@@ -53,31 +60,30 @@ export function projectCard(stage, { active = 'details', planStages = ['s1', 's2
           { id: 'parcel', label: 'חלקה', value: pr.parcel, w: 1 },
           { id: 'online', label: 'מספר בקשה במערכת המקוונת', value: pr.online, w: 2 },
         ] },
-        { id: 'people', title: 'אנשים ותאריכים', fields: [
+        { id: 'people', title: 'צוות', fields: [
           { id: 'mgrPlan', label: 'מנהל תכנון', value: pr.mgrPlan, type: 'people', w: 2 },
           { id: 'mgrExec', label: 'מנהל ביצוע', value: pr.mgrExec, type: 'people', w: 2 },
           { id: 'mgrLegal', label: 'מנהל משפטי', value: pr.mgrLegal, type: 'people', w: 2 },
-          { id: 'opened', label: 'תאריך פתיחה', value: pr.opened, type: 'date', w: 2 },
-          { id: 'due', label: 'סיום מתוכנן', value: pr.due, type: 'date', w: 2 },
-          { id: 'folder', label: 'קישור לתיקייה', value: '', w: 2 },
+          { id: 'foreman', label: 'מנהל עבודה', value: pr.foreman, type: 'link', w: 3 },
+          { id: 'participants', label: 'משתתפים', value: pr.participants, type: 'link', w: 3 },
         ] },
       ] },
       { id: 'plan', title: 'תכנון', groups: [
         tbl('שלבי תכנון', D.STAGE_COLS, planStages, (k) => D.stage(k), 'שלב חדש'),
-        tbl('משימות תכנון', D.TASK_COLS, planTasks, (k) => D.task(k), 'משימה חדשה'),
+        tbl('משימות תכנון', D.TASK_PROJECT_COLS, planTasks, (k) => D.task(k), 'משימה חדשה'),
       ] },
       { id: 'exec', title: 'ביצוע', groups: [
         tbl('שלבי ביצוע', D.STAGE_COLS, ['e1'], (k) => D.stage(k), 'שלב חדש'),
-        tbl('משימות ביצוע', D.TASK_COLS, ['t5'], (k) => D.task(k), 'משימה חדשה'),
+        tbl('משימות ביצוע', D.TASK_PROJECT_COLS, ['t5'], (k) => D.task(k), 'משימה חדשה'),
       ] },
       { id: 'legal', title: 'משפטי', groups: [
         tbl('שלבי משפטי', D.STAGE_COLS, ['l1'], (k) => D.stage(k), 'שלב חדש'),
-        tbl('משימות משפטי', D.TASK_COLS, ['t6'], (k) => D.task(k), 'משימה חדשה'),
-        tbl('תיקים משפטיים', D.CASE_COLS, ['k1'], (k) => D.legalCase(k), 'תיק חדש'),
+        tbl('משימות משפטי', D.TASK_LEGAL_COLS, ['t6'], (k) => D.task(k), 'משימה חדשה'),
+        tbl('תיקים משפטיים של הפרויקט', D.CASE_PROJECT_COLS, ['k1'], (k) => D.legalCase(k), 'תיק חדש', 'תיקים משפטיים'),
       ] },
       { id: 'sales', title: 'מכר', groups: [
         tbl('שלבי מכר', D.STAGE_COLS, ['m1'], (k) => D.stage(k), 'שלב חדש'),
-        tbl('משימות מכר', D.TASK_COLS, ['t7'], (k) => D.task(k), 'משימה חדשה'),
+        tbl('משימות מכר', D.TASK_PROJECT_COLS, ['t7'], (k) => D.task(k), 'משימה חדשה'),
       ] },
       { id: 'money', title: 'כספים', groups: [
         { id: 'kpi', title: 'כספים', fields: [
@@ -88,9 +94,11 @@ export function projectCard(stage, { active = 'details', planStages = ['s1', 's2
         ] },
         tbl('הסכמים', D.AGREEMENT_COLS, ['inc', 'exp'], (k) => D.agreement(k), 'הסכם חדש'),
         tbl('אבני דרך לתשלום', D.MILESTONE_COLS, ['m1', 'm2', 'm3'], (k) => D.milestone(k), 'אבן דרך חדשה'),
+        tbl('חשבוניות לקוח', D.CINV_PROJECT_COLS, ['c1'], (k) => D.cinv(k), 'חשבונית חדשה'),
+        tbl('חשבוניות ספק', D.SINV_PROJECT_COLS, ['v1', 'v2'], (k) => D.sinv(k), 'חשבונית חדשה'),
       ] },
       { id: 'open', title: 'כל המשימות הפתוחות', groups: [
-        tbl('כל המשימות הפתוחות', D.TASK_COLS, openTasks, (k) => D.task(k), 'משימה חדשה'),
+        tbl('כל המשימות הפתוחות', D.TASK_OPEN_COLS, openTasks, (k) => D.task(k), 'משימה חדשה'),
       ] },
     ],
   }, pos);

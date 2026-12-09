@@ -3,7 +3,7 @@
 import { D, page, card, noteAt, show, out, hide, who, pills } from '../kit.js';
 import { CLIENT } from '../../config.js';
 
-const CARD = { x: 312, y: 16, w: 712, h: 440 };
+const CARD = { x: 312, y: 16, w: 712, h: 608 };
 const LEFTN = { x: 16, y: 16, w: 284 };
 const WIDE = { x: 16, y: 16, w: 1008 };
 
@@ -55,31 +55,36 @@ export const manageChapter = {
   title: 'ניהול ושינויים',
   why: 'מה אפשר לשנות לבד, מה לא נוגעים בו, ומה המערכת לא עושה בשלב הזה',
   scene(stage) {
-    // כרטיס המשימה "להזמין מפה טופוגרפית"
+    // כרטיס המשימה "להזמין מפה טופוגרפית". בארגז החול הוא בלי לשוניות: שש קבוצות אחת מתחת לשנייה.
+    // "שיוך", "תתי משימות" ו"קבצים והערות" מוצגות מקופלות, כדי שהכרטיס ייכנס בגובה
     const t = D.TASKS.t2;
     const c = card(stage, {
       entity: 'משימות', mode: 'ערוך', pager: '2 - 7',
       tabs: [
-        { id: 'main', title: 'פרטים', groups: [
+        { id: 'main', title: '', groups: [
           { id: 'g', title: 'פרטי המשימה', fields: [
-            { id: 'name', label: 'שם משימה', value: t.name, req: true, w: 6 },
-            { id: 'project', label: 'פרויקט', value: t.project, type: 'link', req: true, w: 3 },
-            { id: 'dept', label: 'מחלקה', value: t.dept, type: 'status', labels: D.DEPT, req: true, w: 3 },
+            { id: 'name', label: 'שם משימה', value: t.name, req: true, w: 3 },
+            { id: 'status', label: 'סטטוס', value: t.status, type: 'status', labels: D.TASK_STATUS, req: true, w: 3 },
             { id: 'owner', label: 'אחראי פנימי', value: t.owner, type: 'people', req: true, w: 3 },
             { id: 'due', label: 'תאריך יעד', value: t.due, type: 'date', req: true, w: 3 },
-            { id: 'status', label: 'סטטוס', value: t.status, type: 'status', labels: D.TASK_STATUS, req: true, w: 3 },
-            { id: 'ball', label: 'הכדור אצל', value: t.ball, type: 'link', w: 3 },
           ] },
-          { id: 'sys', title: 'מערכת', fields: [
+          { id: 'link', title: 'שיוך' },
+          { id: 'ext', title: 'גורמים חיצוניים', fields: [
+            { id: 'field', label: 'מבצע בשטח', value: '', type: 'link', w: 4 },
+            { id: 'ball', label: 'הכדור אצל', value: t.ball, type: 'link', w: 4 },
+            { id: 'body', label: 'גוף', value: t.body, type: 'link', w: 4 },
+          ] },
+          { id: 'subs', title: 'תתי משימות' },
+          { id: 'files', title: 'קבצים והערות' },
+          { id: 'sys', title: 'מעקב (נכתב על ידי x3)', fields: [
             { id: 'open', label: 'פתוחה', value: '1', type: 'auto', w: 4 },
-            { id: 'late', label: 'באיחור', value: 'לא', type: 'auto', w: 4 },
-            { id: 'lateDays', label: 'ימי איחור', value: '0', type: 'auto', w: 4 },
+            { id: 'late', label: 'באיחור', value: '', type: 'auto', w: 4 },
+            { id: 'lateDays', label: 'ימי איחור', value: '', type: 'auto', w: 4 },
           ] },
         ] },
-        { id: 'subs', title: 'תתי משימות', groups: [] },
-        { id: 'files', title: 'קבצים', groups: [] },
       ],
     }, CARD);
+    c.root.querySelector('.ogc-tabs').style.display = 'none';
 
     const nFree = noteAt(stage, `<h5>משנים לבד</h5><span style="font-size:13px">
       ערכים בתוך רשומות: סטטוס עד "טופל וממתין לאישור", הכדור אצל, תאריכים, אחראי, הערות, קבצים ותתי משימות.<br><br>
@@ -164,7 +169,7 @@ export const manageChapter = {
   steps: [
     {
       title: 'מה משנים לבד',
-      text: `${who('you', 'אתם')} מעדכנים ערכים ברשומות כל הזמן, וזה בדיוק מה שהמערכת צריכה. בדוגמה: המפה נשלחה לוועדה, ולכן [[הכדור אצל]] עובר לרונית כהן, והמשימה עוברת ל"טופל וממתין לאישור". גם רשומות חדשות פותחים לבד.`,
+      text: `${who('you', 'אתם')} מעדכנים ערכים ברשומות כל הזמן, וזה בדיוק מה שהמערכת צריכה. בדוגמה: המפה נשלחה לוועדה, ולכן [[הכדור אצל]] עובר לרונית כהן, "גוף" עובר לוועדה, והמשימה עוברת ל"טופל וממתין לאישור". גם רשומות חדשות פותחים לבד.`,
       where: 'בכרטיס של כל רשומה. בדוגמה: המשימה "להזמין מפה טופוגרפית".',
       todo: 'מה שכל אחד רואה ועורך נקבע בהרשאות. עליהן בהמשך הפרק.',
       async run(s, fx) {
@@ -173,17 +178,18 @@ export const manageChapter = {
         await fx.point(s.c.field('due'), { ms: 420 });
         await fx.point(s.c.field('ball'));
         await s.c.setField('ball', D.CONTACTS.ronit.name);
+        await s.c.setField('body', D.CONTACTS.ronit.supplier);
         await fx.point(s.c.field('status'));
         await s.c.setField('status', 'טופל וממתין לאישור');
       },
-      focus: (s) => [s.c.field('ball'), s.c.field('status')],
+      focus: (s) => [s.c.field('ball'), s.c.field('body'), s.c.field('status')],
     },
     {
       title: 'נסו בעצמכם: שמות שלא משנים',
       text: `[[חוק עבודה|חוקי העבודה]] והסריקה הלילית מזהים סטטוסים ושדות לפי השם שלהם. אם משנים שם של ערך סטטוס או של שדה, ${who('sys', 'המערכת')} לא מראה שגיאה. החוק פשוט מפסיק לעבוד, ואף אחד לא שם לב.`,
       todo: 'רוצים לשנות שם, להוסיף ערך לסטטוס או למחוק שדה? מבקשים מרותם, והיא מעבירה לצוות ההקמה.',
       noteTone: 'warn',
-      note: 'השדות בקבוצה "מערכת" נכתבים רק על ידי האוטומציות. לא מקלידים בהם.',
+      note: 'השדות בקבוצה "מעקב (נכתב על ידי x3)" נכתבים רק על ידי הסריקה הלילית, שנקראת x3. לא מקלידים בהם.',
       async run(s, fx) {
         await s.main(s.c.root);
         await s.side(s.nFree);
@@ -198,7 +204,7 @@ export const manageChapter = {
       title: 'מי מעביר כל סטטוס',
       text: `לכל ישות יש סטטוסים קבועים, ולכל אחד יש מי שמעביר אותו. שניים זזים לבד: שלב עובר ל"הושלם" ואבן דרך עוברת ל"מוכן לחשבון". רק [[מאשרות|רותם ומיכל]] מסמנות משימה "מאושר".`,
       noteTone: 'warn',
-      note: 'בארגז החול אין עדיין חוקי עבודה. שם מעבירים גם את "הושלם" ואת "מוכן לחשבון" ידנית. בהקמה האמיתית זה יקרה לבד.',
+      note: 'בארגז החול אין עדיין חוקי עבודה. שם מעבירים גם את "הושלם" ואת "מוכן לחשבון" ידנית, ושדה הסטטוס של המשימה עוד לא נעול, כך שכל אחד יכול לסמן "מאושר". בהקמה האמיתית השלב ואבן הדרך יזוזו לבד, והסטטוס "מאושר" ייפתח רק לרותם ולמיכל.',
       async run(s, fx) {
         await s.side();
         await s.main(s.statuses);
@@ -235,6 +241,7 @@ export const manageChapter = {
       title: 'נסו בעצמכם: איפה המדריך הזה',
       text: `המדריך הוא [[ווידג'ט חיצוני]] בדף "מדריך הצוות", בסרגל הדפים של Origami. נכנסים אליו מכל מקום במערכת. כל המסכים בו מצוירים, עם נתונים בדויים, ולכן הוא לא משנה שום דבר במערכת.`,
       where: 'בסרגל הדפים, הדף האחרון: "מדריך הצוות".',
+      note: 'בקטגוריה "ראשי" למעלה יש גם דפים בשם "דאשבורד" ו"משימות". הם של חשבון הניסיון, ולא חלק מהמערכת. המשימות שלנו נמצאות בדף "משימות" שבקטגוריה של הקבוצה.',
       async run(s, fx) {
         await s.side();
         await s.main(s.pgTasks.root);
