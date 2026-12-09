@@ -53,7 +53,7 @@ export const CATS = ['ראשי', CLIENT.category];
 
 // ---------- פרויקטים ----------
 export const PROJECTS = {
-  rambam: { num: '1', name: 'רמב"ם 12', status: 'פעיל', client: 'יזמות הגליל בע"מ', type: 'תכנון, ביצוע, משפטי', companies: COMPANIES.join(', '), city: 'חדרה', address: 'רחוב רמב"ם 12-14', authority: 'הוועדה המקומית לתכנון', block: '10012', parcel: '45', online: '2026-0457', mgrPlan: P.yoav, mgrExec: P.uri, mgrLegal: P.inbal, foreman: 'יוסי מזרחי', participants: 'דנה שגיא', opened: '01/09/2026', due: '31/12/2028', actualEnd: '', folder: 'תיקיית הפרויקט ב-OneDrive', income: '300,000', expense: '9,500', profit: '290,500', pct: '96.8' },
+  rambam: { num: '1', name: 'רמב"ם 12', status: 'פעיל', client: 'יזמות הגליל בע"מ', type: 'תכנון, ביצוע, משפטי', companies: COMPANIES.join(', '), city: 'חדרה', address: 'רחוב רמב"ם 12-14', authority: 'הוועדה המקומית לתכנון', block: '10012', parcel: '45', online: '2026-0457', mgrPlan: P.yoav, mgrExec: P.uri, mgrLegal: P.inbal, foreman: 'יוסי מזרחי', participants: 'דנה שגיא', opened: '01/09/2026', due: '31/12/2028', actualEnd: '', folder: 'פרויקטים / רמב"ם 12', income: '300,000', expense: '9,500', profit: '290,500', pct: '96.8' },
   karem: { num: '2', name: 'בית הכרם 5', status: 'בבחינה', client: 'משפחת לוי', type: 'תכנון', companies: COMPANIES[1], city: 'ירושלים', address: 'בית הכרם 5', opened: '15/11/2026', income: '0', expense: '0', profit: '0', pct: '0' },
 };
 export const project = (k, over = {}) => ({ id: k, cells: { ...PROJECTS[k], ...over } });

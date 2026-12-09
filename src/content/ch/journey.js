@@ -90,7 +90,7 @@ export const journeyChapter = {
           { id: 'opened', label: 'תאריך פתיחה', value: '', type: 'date', w: 3 },
           { id: 'due', label: 'סיום מתוכנן', value: '', type: 'date', w: 3 },
           { id: 'actualEnd', label: 'סיום בפועל', value: '', type: 'date', w: 3 },
-          { id: 'folder', label: 'קישור לתיקייה', value: '', w: 3 },
+          { id: 'folder', label: 'נתיב התיקייה בשרת', value: '', w: 3 },
         ] },
         { id: 'place', title: 'מיקום ורשות', fields: [
           { id: 'city', label: 'עיר', value: '', w: 2 },
@@ -109,7 +109,7 @@ export const journeyChapter = {
         ] },
       ] }],
     }, { ...SCREEN, h: 392 });
-    const x1 = noteAt(stage, `<h5>מה יקרה אחרי השמירה</h5>בהקמה האמיתית אוטומציה ב-Make פותחת לבד תיקייה ב-OneDrive, עם תת-תיקייה לכל מחלקה, וכותבת את הקישור בשדה "קישור לתיקייה". כשהסוג כולל "משפטי", נפתח גם תיק משפטי באותו מספר. בארגז החול האוטומציה עוד לא בנויה.`, { x: SCREEN.x, y: 420, w: SCREEN.w }, { tone: 'second' });
+    const x1 = noteAt(stage, `<h5>מה יקרה אחרי השמירה</h5>בהקמה האמיתית אוטומציה ב-Make פותחת לבד תיקייה בשרת הקבצים של החברה, עם תת-תיקייה לכל מחלקה, וכותבת את הנתיב שלה בשדה "נתיב התיקייה בשרת". כשהסוג כולל "משפטי", נפתח גם תיק משפטי באותו מספר. בארגז החול האוטומציה עוד לא בנויה.`, { x: SCREEN.x, y: 420, w: SCREEN.w }, { tone: 'second' });
 
     // צעדים 2 עד 5: כרטיס הפרויקט
     const pc = journeyCard(stage);

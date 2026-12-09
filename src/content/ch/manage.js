@@ -95,7 +95,7 @@ export const manageChapter = {
       <div style="margin-top:8px;font-size:11.5px;font-weight:700;color:var(--muted)">ערכי סטטוס</div>
       <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${pills(D.TASK_STATUS, Object.keys(D.TASK_STATUS))} ${pills(D.STAGE_STATUS, ['בתהליך', 'הושלם'])} ${pills(D.MILESTONE_STATUS, ['מוכן לחשבון', 'שולם'])} ${pills(D.PROJECT_STATUS, ['פעיל'])}</div>
       <div style="margin-top:8px;font-size:11.5px;font-weight:700;color:var(--muted)">שמות של שדות</div>
-      <div style="display:flex;flex-wrap:wrap;gap:4px 2px;margin-top:4px;font-size:12px">${['סטטוס', 'אחראי פנימי', 'תאריך יעד', 'פרויקט', 'מחלקה', 'שלב', 'סוג פרויקט', 'מסלול', 'מקדמה', 'פתוחה', 'באיחור', 'ימי איחור', 'קישור לתיקייה', 'דדליין'].map(fieldTag).join(' ')}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px 2px;margin-top:4px;font-size:12px">${['סטטוס', 'אחראי פנימי', 'תאריך יעד', 'פרויקט', 'מחלקה', 'שלב', 'סוג פרויקט', 'מסלול', 'מקדמה', 'פתוחה', 'באיחור', 'ימי איחור', 'נתיב התיקייה בשרת', 'דדליין'].map(fieldTag).join(' ')}</div>
       <div style="margin-top:8px;font-size:12px">וגם שמות המסלולים ושמות השלבים בתבנית, למשל "הפקדה".</div>`, LEFTN, { tone: 'warn' });
 
     // מי מעביר כל סטטוס

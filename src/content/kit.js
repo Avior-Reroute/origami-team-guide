@@ -50,7 +50,7 @@ export function projectCard(stage, { active = 'details', planStages = ['s1', 's2
           { id: 'opened', label: 'תאריך פתיחה', value: pr.opened, type: 'date', w: 3 },
           { id: 'due', label: 'סיום מתוכנן', value: pr.due, type: 'date', w: 3 },
           { id: 'actualEnd', label: 'סיום בפועל', value: pr.actualEnd, type: 'date', w: 3 },
-          { id: 'folder', label: 'קישור לתיקייה', value: pr.folder, w: 3 },
+          { id: 'folder', label: 'נתיב התיקייה בשרת', value: pr.folder, w: 3 },
         ] },
         { id: 'place', title: 'מיקום ורשות', fields: [
           { id: 'city', label: 'עיר', value: pr.city, w: 2 },
