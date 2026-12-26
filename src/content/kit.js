@@ -33,7 +33,8 @@ export function card(stage, opts, pos = FULL) {
 export function projectCard(stage, { active = 'details', planStages = ['s1', 's2', 's3', 's4', 's5', 's6'], planTasks = ['t1', 't2', 't3'], pos = FULL } = {}) {
   const pr = D.PROJECTS.rambam;
   const openTasks = Object.keys(D.TASKS).filter((k) => D.TASKS[k].status !== 'מאושר');
-  const tbl = (title, columns, keys, make, newLabel, id = title) => ({ id, title, table: { columns, rows: keys.map((k) => make(k)), newLabel } });
+  // opts: אפשרויות נוספות לטבלה, למשל { quickExport: true } כשבמערכת הודלק בטבלה "ייצוא מהיר"
+  const tbl = (title, columns, keys, make, newLabel, id = title, opts = {}) => ({ id, title, table: { columns, rows: keys.map((k) => make(k)), newLabel, ...opts } });
   return card(stage, {
     entity: 'פרויקטים', mode: 'ערוך', pager: '1 - 2', active,
     tabs: [
