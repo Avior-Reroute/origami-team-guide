@@ -14,7 +14,8 @@
      שדה rgba(81,90,93,.32) עם מסגרת rgba(179,164,143,.4) ופינות 10,
      כפתור קישור #70709f, כוכבית חובה צהובה.
    - טבלה בכרטיס: שורת כותרת #292e32, סינון בעיגול טורקיז.
-   Origami במצב בהיר עוד לא נמדד. ברירת המחדל בחשבון היא מצב כהה, ולכן המסכים כהים בכל ערכה.
+   מצב בהיר: src/kits/origami-light.css, נטען אחרי הקובץ הזה ופועל רק כשהערכה בהירה (body[data-tone="light"]).
+   Origami לא מעביר לדף ערכת צבעים, ולכן היא נקבעת בכתובת: ?theme=light או ?theme=dark, ואם אין, לפי המחשב.
    ====================================================================== */
 @import '@fontsource-variable/plus-jakarta-sans';
 @import '@fontsource/open-sans/hebrew-400.css';
@@ -72,6 +73,7 @@
 .og-pager { color: #d7d7d7; font-size: 11.5px; display: flex; align-items: center; gap: 6px; }
 .og-pager i { width: 24px; height: 24px; border-radius: 50%; background: #2a2d2e; display: grid; place-items: center; font-style: normal; color: #9aa0a2; }
 .og-tools { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
+.og-qexp { width: 24px; height: 24px; display: grid; place-items: center; flex: none; color: var(--og-qexp, #9a95c4); }
 .og-filter { width: 28px; height: 28px; border-radius: 50%; background: var(--og-filter); color: #fff; display: grid; place-items: center; flex: none; }
 .og-new { background: var(--og-btn); color: var(--og-btn-ink); border-radius: 40px; padding: 6px 14px; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: inset 0 0 0 1px #3b3b3b; }
 .og-table { flex: 1; min-height: 0; overflow: hidden; padding: 0 10px 8px; }
@@ -114,6 +116,12 @@
 .ogc-panes { flex: 1; min-height: 0; position: relative; }
 .ogc-pane { position: absolute; inset: 0; display: none; flex-direction: column; gap: 8px; overflow: hidden; padding-top: 6px; }
 .ogc-pane.on { display: flex; }
+/* קבוצות מעל הלשוניות (top), וקבוצות זו לצד זו לפי הרוחב שלהן במערכת (w). בלי w הקבוצה ברוחב מלא.
+   מורידים 4px מכל קבוצה צרה, כדי ששתי קבוצות של 50% ייכנסו בשורה אחת עם הרווח של 8px ביניהן. */
+.ogc-top { display: flex; gap: 8px; flex: none; margin: 8px 0; align-items: flex-start; }
+.ogc-pane { flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
+.ogc-top > .ogc-group, .ogc-pane > .ogc-group { flex: 0 0 calc(var(--w, calc(100% + 4px)) - 4px); min-width: 0; }
+.ogc-spacer { flex: 0 0 100%; height: 0; }
 .ogc-group { background: var(--og-panel-2); border: 1px solid var(--og-line-2); border-radius: 10px; flex: none; overflow: hidden; }
 .ogc-ghead { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--og-line-2); }
 .ogc-ghead b { font-size: 14px; font-weight: 700; color: #fff; }

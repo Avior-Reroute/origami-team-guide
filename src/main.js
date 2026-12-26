@@ -1,11 +1,13 @@
 // מדריך הצוות: דף "מדריך הצוות" ב-Origami, בתוך "ווידג'ט חיצוני" (מסגרת שטוענת את הכתובת הזו).
 // מצויר בלבד, עם נתוני דוגמה בדויים. לא קורא ולא כותב נתונים ב-Origami.
-// Origami לא מעביר לדף ערכת צבעים, ולכן הערכה נקבעת בכתובת (?theme=dark), ואם אין, לפי המחשב.
+// Origami לא מעביר לדף ערכת צבעים, ולכן הערכה נקבעת בכתובת (?theme=dark או ?theme=light), ואם אין, לפי המחשב.
+// הערכה קובעת גם את המעטפת וגם את המסכים המצוירים: ב-light נטען מצב בהיר של Origami (src/kits/origami-light.css).
 // ?page=<מזהה> פותח את הפרק של הדף שבו הווידג'ט יושב (המיפוי ב-src/content/chapters.js).
 // העיצוב בשלוש שכבות (ראו README): בסיס, ערכה לכל פלטפורמה, ומעטפת במותג הלקוח. המעטפת אחרונה, כדי שתגבר.
 // כל טקסט שמשתנה מלקוח ללקוח יושב ב-src/config.js.
 import './base.css';
 import './kits/origami.css';
+import './kits/origami-light.css';
 import './shell.css';
 import { el, esc, icon, store, motion, Cancelled } from './ui.js';
 import { createPlayer } from './player.js';

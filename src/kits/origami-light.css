@@ -1,0 +1,123 @@
+/* ======================================================================
+   ערכת Origami במצב בהיר.
+   נטען אחרי origami.css, ומחליף את המשתנים ואת הצבעים שכתובים ישירות בכללים.
+   פועל רק כשהערכה בהירה: main.js מסמן body[data-tone="light"] לפי ?theme= בכתובת, ואם אין, לפי המחשב.
+   כל כלל עטוף ב-:where(), שלא מוסיף משקל, ולכן הקדימות כמו בקובץ רגיל שנטען אחרי origami.css.
+   הערכים נמדדו בממשק חי של Origami במצב בהיר (DevTools, קריאה בלבד, 24/12/2026), ולא מהזיכרון.
+   במדריך ללקוח חדש משווים אותם לממשק החי שלו:
+   - גופן: Plus Jakarta Sans, ולעברית Open Sans Hebrew. רקע הדף #e8f3f6, טקסט #161b2c.
+   - סרגל עליון #161b2c (גובה 60). קטגוריה פעילה #2f374d עם קו לבן של 3px למטה.
+     טקסט קטגוריה לבן, ולא פעילה #8585a5 (14/600).
+   - סרגל דפים #658ae9 (גובה 48). דף פעיל #6379cf, טקסט לבן. לא פעיל #f1f1f1.
+   - פאנל הטבלה לבן, פינות 10. כותרת הדף 22/700, קו תחתון #e8e8f4.
+   - כותרת עמודה #8585a5 (14/600). תא #35314e (14/500). קו בין שורות #e5e5ed.
+   - סטטוס: גלולה עם פינות 24 וטקסט לבן ("פעיל" #53c65e).
+   - כפתור "+ חדש": #161b2c, טקסט לבן 14/700, פינות 40.
+   - כפתור עגול (רענון, דפדוף): #e2f0f9 עם מסגרת #e8e8f4.
+   - כרטיס: פס לשוניות #e8e8f4 עם פינות עליונות 10, לשונית פעילה לבנה #464951 (16/700),
+     לא פעילה #8585a5. קבוצת שדות לבנה, פינות 10, כותרת 20/700 עם קו #e8e8f4.
+   - שדה: תווית #161b2c (14/600). הערך ברקע #f3f8fb, מסגרת #d9d9d9, פינות 10, גובה 45.
+   - כפתור קישור (החץ) #8585a5, פינות 7 בצד אחד. אווטאר #1da484.
+   - טבלה בכרטיס: כותרת עמודה #8585a5, תא #374e54 (15/500), קו #e5e5ed. "ייצוא מהיר" #7b74a6.
+   סטייה מכוונת מהמדידה: הגבהים בכרטיס זהים למצב הכהה, כדי שפרק שנבדק בכהה לא ייחתך בבהיר.
+   פס הלשוניות 6px מלמעלה (נמדד 4), לשונית עם 10px מלמטה במקום מסגרת של 2px, 6px מעל הקבוצות (נמדד 8),
+   ו-10px מתחת לתוכן הכרטיס (נמדד 0). בלי זה, בבהיר רואים בתחתית הלשונית 14px יותר מהקבוצה הבאה.
+   ====================================================================== */
+
+:where(body[data-tone="light"]) {
+  --og-page: #e8f3f6;
+  --og-header: #161b2c;
+  --og-cat-on: #2f374d;
+  --og-subnav: #658ae9;
+  --og-sub-on: #6379cf;
+  --og-panel: #ffffff;
+  --og-panel-2: #ffffff;
+  --og-card-bg: #ffffff;
+  --og-line: #e5e5ed;
+  --og-line-2: #e8e8f4;
+  --og-th: #8585a5;
+  --og-td: #35314e;
+  --og-ink: #161b2c;
+  --og-muted: #8585a5;
+  --og-btn: #161b2c;
+  --og-btn-ink: #ffffff;
+  --og-teal: #1da484;
+  --og-filter: #e2f0f9;
+  --og-qexp: #7b74a6;
+  --og-field: #f3f8fb;
+  --og-field-line: #d9d9d9;
+  --og-link: #8585a5;
+  --og-req: #e8833a;
+  --og-mini-head: #ffffff;
+  --og-avatar: #1da484;
+  --og-shadow: 0 10px 30px rgba(22, 27, 44, .14);
+}
+
+/* ---------- דף ישות ---------- */
+:where(body[data-tone="light"]) .og { border-color: #d6e3e8; }
+:where(body[data-tone="light"]) .og-cat { color: #8585a5; }
+:where(body[data-tone="light"]) .og-cat.on { color: #fff; box-shadow: inset 0 -3px 0 #fff; }
+:where(body[data-tone="light"]) .og-top .og-user { color: #fff; }
+:where(body[data-tone="light"]) .og-top .og-user i { background: var(--og-avatar); }
+:where(body[data-tone="light"]) .og-sub span { color: #f1f1f1; border-radius: 4px; }
+:where(body[data-tone="light"]) .og-sub span.on { color: #fff; }
+:where(body[data-tone="light"]) .og-panel { border-radius: 10px; }
+:where(body[data-tone="light"]) .og-titlebar b { color: #1b1c22; }
+:where(body[data-tone="light"]) .og-titlebar .og-icons { color: #8585a5; }
+:where(body[data-tone="light"]) .og-pager { color: #35314e; }
+:where(body[data-tone="light"]) .og-pager i { background: #e2f0f9; color: #35314e; box-shadow: inset 0 0 0 1px var(--og-line-2); }
+:where(body[data-tone="light"]) .og-filter { color: #35314e; box-shadow: inset 0 0 0 1px var(--og-line-2); }
+:where(body[data-tone="light"]) .og-new { box-shadow: none; }
+:where(body[data-tone="light"]) .og-c.first { color: var(--og-td); }
+:where(body[data-tone="light"]) .og-box { background: #fff; box-shadow: inset 0 0 0 1px #b9b9cf; }
+:where(body[data-tone="light"]) .og-pen { color: #8585a5; }
+:where(body[data-tone="light"]) .og-people { color: var(--og-td); }
+:where(body[data-tone="light"]) .og-people i { color: #fff; }
+:where(body[data-tone="light"]) .og-tick { color: var(--og-teal); }
+:where(body[data-tone="light"]) .og-alert { color: #e0435c; }
+:where(body[data-tone="light"]) .og-link { color: var(--og-td); text-decoration-color: rgba(53, 49, 78, .35); }
+
+/* ---------- כרטיס רשומה ---------- */
+:where(body[data-tone="light"]) .ogc { border-color: #d6e3e8; }
+:where(body[data-tone="light"]) .ogc-bar { background: #fff; border-bottom-color: var(--og-line-2); }
+:where(body[data-tone="light"]) .ogc-bar b { color: #35314e; }
+:where(body[data-tone="light"]) .ogc-bar .ogc-icons { color: #8585a5; }
+:where(body[data-tone="light"]) .ogc-sub { background: #fff; }
+:where(body[data-tone="light"]) .ogc-save { box-shadow: none; }
+:where(body[data-tone="light"]) .ogc-body { background: transparent; padding: 0 0 10px; }
+:where(body[data-tone="light"]) .ogc-tabs { background: var(--og-line-2); border-radius: 10px 10px 0 0; padding: 6px 6px 0; gap: 0; }
+:where(body[data-tone="light"]) .ogc-tab { color: #8585a5; border-bottom: 0; border-radius: 8px 8px 0 0; padding-bottom: 10px; }
+:where(body[data-tone="light"]) .ogc-tab.on { color: #464951; background: #fff; border-bottom: 0; }
+:where(body[data-tone="light"]) .ogc-group { background: #fff; border-color: var(--og-line-2); }
+:where(body[data-tone="light"]) .ogc-ghead b { color: #161b2c; }
+:where(body[data-tone="light"]) .ogc-ghead .ogc-caret { color: #8585a5; }
+:where(body[data-tone="light"]) .og-field > span { color: #161b2c; }
+:where(body[data-tone="light"]) .og-field > div { color: #161b2c; }
+:where(body[data-tone="light"]) .og-field.link > div .og-go { border-radius: 7px 0 0 7px; }
+:where(body[data-tone="light"]) .og-field.link > div .v { text-decoration-color: rgba(22, 27, 44, .35); }
+:where(body[data-tone="light"]) .og-field.lock > div .og-lk, :where(body[data-tone="light"]) .og-field.date > div .og-lk { color: #8585a5; }
+:where(body[data-tone="light"]) .og-field.auto > div { background: rgba(29, 164, 132, .07); }
+:where(body[data-tone="light"]) .og-sub-row { color: #161b2c; }
+:where(body[data-tone="light"]) .og-sub-row.done .og-box { background: var(--og-teal); box-shadow: none; }
+:where(body[data-tone="light"]) .og-sub-row.done b { color: #8585a5; }
+
+/* טבלה בתוך כרטיס */
+:where(body[data-tone="light"]) .ogm .og-row.og-head { border-bottom: 1px solid var(--og-line); }
+:where(body[data-tone="light"]) .ogm .og-c { color: #374e54; }
+:where(body[data-tone="light"]) .ogm .og-head .og-c { color: var(--og-th); }
+
+/* ---------- פעמון ---------- */
+:where(body[data-tone="light"]) .bell-btn { border-color: var(--og-line-2); background: #fff; color: #35314e; }
+:where(body[data-tone="light"]) .bell-panel { color: #161b2c; }
+:where(body[data-tone="light"]) .bell-item i { background: rgba(29, 164, 132, .12); }
+:where(body[data-tone="light"]) .bell-item span { color: #35314e; }
+
+/* ---------- דשבורד ---------- */
+:where(body[data-tone="light"]) .dash { color: #161b2c; }
+:where(body[data-tone="light"]) .dash-head svg { color: #8585a5; }
+:where(body[data-tone="light"]) .tile span { color: #35314e; }
+:where(body[data-tone="light"]) .bar div { background: #e8eef2; }
+
+/* הבהוב של ערך שהשתנה: אנימציה נפרדת, כדי שהמצב הכהה ישמור על הטורקיז שלו */
+:where(body[data-tone="light"]) .og-c.flash, :where(body[data-tone="light"]) .og-field.flash, :where(body[data-tone="light"]) .og-field > div.flash, :where(body[data-tone="light"]) .tile.flash { animation-name: ogflash-light; }
+@keyframes ogflash-light { 0% { box-shadow: inset 0 0 0 2px var(--og-teal); background-color: rgba(29, 164, 132, .12); } 100% { box-shadow: inset 0 0 0 0 transparent; } }
